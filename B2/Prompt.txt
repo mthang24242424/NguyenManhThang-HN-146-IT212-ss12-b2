@@ -1,0 +1,43 @@
+================================================================================
+LỊCH SỬ CÁC PROMPT ITERATIVE ĐỂ TẠO TÀI LIỆU ĐẶC TẢ SRS EKYC - ABC BANK
+================================================================================
+
+Tài liệu Đặc tả Yêu cầu Phần mềm (SRS) cho tính năng eKYC của ABC Bank được xây dựng thông qua phương pháp Prompt Engineering tuần tự (Iterative Prompting). Dưới đây là nhật ký các prompt đã sử dụng để định hình và hoàn thiện tài liệu.
+
+--------------------------------------------------------------------------------
+PROMPT 1: KHỞI TẠO KHUNG TÀI LIỆU SRS EKYC THEO CHUẨN IEEE 830
+--------------------------------------------------------------------------------
+"Chào bạn, tôi là BA của dự án ABC Bank. Chúng tôi chuẩn bị triển khai tính năng eKYC (electronic Know Your Customer) cho ứng dụng Mobile Banking của ngân hàng. Tôi cần bạn đóng vai trò là Senior Solution Architect & Senior Business Analyst để giúp tôi viết tài liệu Đặc tả Yêu cầu Phần mềm (SRS) chính thức theo chuẩn IEEE 830.
+Hãy phác thảo khung tài liệu (Outline) gồm các phần sau:
+- Phần 1: Introduction (Giới thiệu chung: Purpose, Scope, Definitions & Acronyms bao gồm eKYC, OCR, Liveness Check, Face Matching).
+- Phần 2: Overall Description (Mô tả tổng quan: Product Perspective, User Classes, Constraints về công nghệ và luật pháp Việt Nam).
+- Phần 3: Specific Functional Requirements (Các module: Đăng ký tài khoản, Upload & Đọc CCCD/OCR, Xác thực khuôn mặt, Kích hoạt tài khoản).
+- Phần 4: Non-Functional Requirements (Security, Performance, Availability).
+- Phần 5: Visual Diagram (Mã Mermaid cho Use Case Diagram).
+Hãy viết tài liệu bằng tiếng Việt chuyên nghiệp, cấu trúc rõ ràng."
+
+--------------------------------------------------------------------------------
+PROMPT 2: CHI TIẾT HÓA CÁC YÊU CẦU CHỨC NĂNG & RÀNG BUỘC PHÁP LÝ (PHẦN 2 & 3)
+--------------------------------------------------------------------------------
+"Tuyệt vời. Bây giờ chúng ta sẽ đi sâu vào chi tiết các yêu cầu chức năng (Phần 3) và các ràng buộc pháp lý (Phần 2):
+1. Trong Phần 2 (Constraints): Bổ sung chi tiết các ràng buộc luật pháp tại Việt Nam như: Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, Luật phòng chống rửa tiền (AML), và các thông tư hướng dẫn của Ngân hàng Nhà nước Việt Nam về eKYC.
+2. Trong Phần 3: 
+   - Module OCR: Quy định rõ quy trình chụp ảnh mặt trước/sau của CCCD gắn chip. Yêu cầu hệ thống đọc được các trường: Số CCCD, Họ tên, Ngày sinh, Giới tính, Quốc tịch, Quê quán, Nơi thường trú, Ngày cấp, Ngày hết hạn. Quy định xử lý khi ảnh mờ, lóa, mất góc, hoặc CCCD giả.
+   - Module Xác thực khuôn mặt (Liveness Check): Quy định quy trình chụp ảnh selfie động (yêu cầu khách hàng quay trái, quay phải, nháy mắt hoặc mỉm cười) để tránh giả mạo bằng ảnh in hoặc video. Điểm tin cậy đối khớp khuôn mặt (Face Matching Score) phải đạt tối thiểu 85% so với ảnh trên CCCD.
+   - Module Kích hoạt tài khoản: Thiết lập luồng tự động duyệt nếu khớp > 85% và không nằm trong danh sách đen (Blacklist). Nếu điểm từ 70% - 85% hoặc có cảnh báo nghi vấn từ OCR, chuyển đơn đăng ký sang trạng thái 'Chờ duyệt thủ công' (Manual Approval) cho Kiểm soát viên ngân hàng.
+Hãy cập nhật các phần này vào tài liệu."
+
+--------------------------------------------------------------------------------
+PROMPT 3: LÀM RÕ CÁC YÊU CẦU PHI CHỨC NĂNG (NFRS) & AN NINH BẢO MẬT (PHẦN 4)
+--------------------------------------------------------------------------------
+"Tiếp theo, hãy thiết kế các yêu cầu phi chức năng (Phần 4) đạt chuẩn Enterprise cho hệ thống ngân hàng:
+- Về Bảo mật (Security): Yêu cầu mã hóa dữ liệu nhạy cảm (số CCCD, ảnh chân dung, thông tin sinh trắc học) bằng thuật toán AES-256 khi lưu trữ (at rest) và TLS 1.3 khi truyền tải (in transit). Dữ liệu sinh trắc học khuôn mặt không được lưu dưới dạng ảnh gốc mà phải mã hóa thành các vector đặc trưng (Face Embeddings). Tuân thủ tiêu chuẩn an toàn thông tin quốc tế.
+- Về Hiệu năng (Performance): Thời gian phản hồi (Latency SLA) của API OCR phải < 2 giây; API Liveness Check & Face Matching phải < 3 giây ở điều kiện mạng bình thường. Hệ thống phải chịu tải tối thiểu 500 yêu cầu eKYC đồng thời (TPS).
+- Về Tính sẵn sàng (Availability): Hệ thống hoạt động 24/7 với độ sẵn sàng dịch vụ tối thiểu là 99.9% (Uptime), thời gian ngừng hoạt động tối đa cho phép mỗi năm là 8.76 giờ."
+
+--------------------------------------------------------------------------------
+PROMPT 4: HOÀN THIỆN SƠ ĐỒ MERMAID & ĐỒNG BỘ TOÀN BỘ TÀI LIỆU
+--------------------------------------------------------------------------------
+"Cuối cùng, hãy tổng hợp tất cả các nội dung trên thành một tài liệu SRS eKYC hoàn chỉnh của ABC Bank. 
+Trong Phần 5 (Visual Diagram), hãy viết mã Mermaid cho Use Case Diagram thể hiện rõ các tác nhân: Khách hàng (Customer), Hệ thống eKYC (eKYC System), và Kiểm soát viên (Bank Operator). Đồng thời, hãy vẽ thêm một sơ đồ hoạt động (Activity Diagram) thể hiện luồng xử lý eKYC từ bước Đăng ký thông tin đến bước Kích hoạt tài khoản tự động hoặc duyệt thủ công.
+Hãy định dạng tài liệu bằng Markdown thật đẹp mắt, sử dụng các bảng biểu chi tiết để đội ngũ Dev và QA dễ dàng nắm bắt."
